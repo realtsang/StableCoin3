@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Details - Stablecoins Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── Country Details Page ── */
+        .cd-hero {
+            text-align: center;
+            padding: 2.5rem 1rem 1rem;
+        }
+        .cd-hero h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .cd-hero p  { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* selector row */
+        .cd-selector-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 1rem 2rem;
+            flex-wrap: wrap;
+        }
+        .cd-select {
+            min-width: 260px;
+            padding: 0.6rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+        .cd-select:focus { outline: none; border-color: var(--accent); }
+
+        /* country browse grid */
+        .cd-grid-section { padding: 0 1rem 2rem; }
+        .cd-grid-section h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 1rem;
+        }
+        .cd-country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.5rem;
+        }
+        .cd-country-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: left;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .cd-country-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+        .cd-country-btn.active { border-color: var(--accent); background: rgba(99,102,241,0.1); color: var(--text-primary); font-weight: 600; }
+        .cd-country-btn .cd-dot {
+            width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+        }
+
+        /* detail panel */
+        .cd-detail { padding: 0 1rem 3rem; max-width: 1200px; margin: 0 auto; }
+
+        /* country header */
+        .cd-country-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .cd-country-header .cd-iso-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: var(--accent);
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+        .cd-country-header .cd-header-info { flex: 1; }
+        .cd-country-header .cd-header-info h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .cd-header-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .cd-meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            background: var(--bg-tertiary, #1e2535);
+            border-radius: 99px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* No data notice */
+        .cd-no-data {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+        .cd-no-data h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--text-secondary); }
+
+        /* placeholder */
+        .cd-placeholder {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-muted);
+        }
+        .cd-placeholder svg { opacity: 0.2; margin-bottom: 1rem; }
+
+        /* dimensions grid */
+        .cd-dimensions {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1rem;
+        }
+
+        /* dimension card */
+        .cd-dim-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .cd-dim-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 1px solid var(--border);
+        }
+        .cd-dim-header:hover { background: rgba(255,255,255,0.03); }
+        .cd-dim-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cd-dim-header h3 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            flex: 1;
+            margin: 0;
+        }
+        .cd-dim-header .cd-dim-count {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-tertiary, #1e2535);
+            padding: 0.15rem 0.45rem;
+            border-radius: 99px;
+        }
+        .cd-dim-header .cd-chevron {
+            transition: transform 0.2s;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .cd-dim-card.open .cd-chevron { transform: rotate(180deg); }
+
+        /* indicator rows */
+        .cd-dim-body { display: none; }
+        .cd-dim-card.open .cd-dim-body { display: block; }
+
+        .cd-indicator {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.65rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.82rem;
+        }
+        .cd-indicator:last-child { border-bottom: none; }
+        .cd-indicator-label {
+            color: var(--text-muted);
+            min-width: 160px;
+            flex-shrink: 0;
+            padding-top: 0.05rem;
+        }
+        .cd-indicator-value {
+            color: var(--text-primary);
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        /* Yes / No badges */
+        .badge-yes {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            background: rgba(34,197,94,0.15);
+            color: #22c55e;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-no {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            background: rgba(239,68,68,0.12);
+            color: #ef4444;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-partial {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            background: rgba(234,179,8,0.15);
+            color: #eab308;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            .cd-dimensions { grid-template-columns: 1fr; }
+            .cd-country-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+            .cd-indicator-label { min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><span class="logo-icon">&#9670;</span><span class="logo-text">Stablecoins Tracker</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Global Dashboard</a>
+                <a href="stablecoins.html" class="nav-link">Stablecoins</a>
+                <a href="transactions.html" class="nav-link">Transactions</a>
+                <a href="compare.html" class="nav-link">Compare</a>
+                <a href="country-details.html" class="nav-link active">Country Details</a>
+                <a href="news.html" class="nav-link">News</a>
+            </nav>
+            <div class="search-container">
+                <button class="search-icon-btn" id="searchToggleBtn" aria-label="Search" title="Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </button>
+                <div class="search-panel" id="searchPanel">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search country…">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <div class="main-content">
+
+            <!-- Hero + selector -->
+            <section class="overview-section">
+                <div class="cd-hero">
+                    <h1>Country Policy Details</h1>
+                    <p>Explore stablecoin regulatory frameworks across 8 dimensions and 30 standardised indicators.</p>
+                </div>
+                <div class="cd-selector-row">
+                    <select id="cdSelect" class="cd-select">
+                        <option value="">&mdash; Select a country &mdash;</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Detail output -->
+            <section class="ranking-section" style="padding-top:0;">
+                <div id="cdDetail">
+                    <div class="cd-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+                        <p>Select a country above to view its full 8-dimension policy profile.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Browse all countries -->
+            <section class="ranking-section cd-grid-section">
+                <h2>Browse all countries</h2>
+                <div class="cd-country-grid" id="cdCountryGrid"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-col">
+                <h4>Stablecoins Tracker</h4>
+                <p><strong>Project Vision:</strong> To address the information asymmetry and compliance inefficiencies in the global stablecoin market, creating the industry's first open platform integrating "policy + data + tools."</p>
+                <p><strong>Core Positioning:</strong> A compliance decision-making tool, regulatory support system, and research data hub for global stablecoin stakeholders.</p>
+                <p><strong>One-Sentence Value:</strong> To make cross-border compliance, market decision-making, and policy research in the stablecoin sector more efficient, transparent, and accurate.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Whitepaper</h4>
+                <a href="whitepaper.html" class="footer-whitepaper-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Stablecoins Tracker &mdash; Full Report (PDF)
+                </a>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">Stablecoins: The Nexus of Global Regulation and Financial Innovation</p>
+                <div class="footer-source-link" style="margin-top:1rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="https://github.com/realtsang/StableCoin" target="_blank" rel="noopener">Source &mdash; GitHub</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Key Contributors</h4>
+                <p style="font-size:0.85rem;line-height:1.8;">Real Tsang &nbsp;&middot;&nbsp; Jonas Gross &nbsp;&middot;&nbsp; Gourav Roy<br>Arunabh Mishra &nbsp;&middot;&nbsp; Bihao Song</p>
+                <h4 style="margin-top:1.25rem;">Contacts</h4>
+                <p style="font-size:0.85rem;"><a href="mailto:hello@stablecointracker.org">&#9993; hello@stablecointracker.org</a><br><a href="https://t.me/stablecointracker" target="_blank" rel="noopener">&#9992; Telegram chat</a></p>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">MIT License, free for reproduction and distribution</p>
+            </div>
+        </div>
+        <div class="footer-orgs">
+            <div class="footer-orgs-inner">
+                <h4>Contributing Organizations</h4>
+                <div class="footer-orgs-logos">
+                    <a href="https://www.bcg.com/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#00933A"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="800" font-family="sans-serif">BCG</text></svg>Boston Consulting Group</a>
+                    <a href="https://www.bcg.com/platinion" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#004080"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="9" font-weight="800" font-family="sans-serif">BCG</text></svg>BCG Platinion</a>
+                    <a href="https://www.ey.com/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#FFE600"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#2E2E38" font-size="13" font-weight="800" font-family="sans-serif">EY</text></svg>EY</a>
+                    <a href="https://dea.gov/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#1e3a5f"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="11" font-weight="800" font-family="sans-serif">DEA</text></svg>DEA</a>
+                    <a href="https://www.firmshift.com/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#6d28d9"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="8" font-weight="800" font-family="sans-serif">FS</text></svg>firmshift</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span>&#169; 2025 Stablecoins Tracker. MIT License, free for reproduction and distribution.</span>
+                <span><a href="whitepaper.html">Whitepaper</a> &nbsp;&middot;&nbsp; <a href="https://github.com/realtsang/StableCoin" target="_blank" rel="noopener">GitHub</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js?v=5"></script>
+    <script src="policy-detail-data.js?v=2"></script>
+    <script src="country-details.js?v=2"></script>
+    <script>
+    (function () {
+        var btn = document.getElementById('searchToggleBtn');
+        var panel = document.getElementById('searchPanel');
+        if (!btn || !panel) return;
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                var inp = panel.querySelector('input');
+                if (inp) setTimeout(function () { inp.focus(); }, 50);
+            }
+        });
+        document.addEventListener('click', function (e) {
+            if (!panel.contains(e.target) && e.target !== btn) {
+                panel.classList.remove('open');
+            }
+        });
+    }());
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Countries - StableCoin Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ?? Compare page styles ?? */
+        .compare-hero {
+            text-align: center;
+            padding: 2.5rem 1rem 1.5rem;
+        }
+        .compare-hero h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .compare-hero p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Selector row */
+        .compare-selectors {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding: 1.5rem 1rem;
+        }
+        .compare-selector-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            min-width: 220px;
+        }
+        .compare-selector-wrap label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+        .compare-select {
+            padding: 0.55rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .compare-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .compare-vs {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-top: 1.4rem;
+        }
+        .compare-btn {
+            padding: 0.55rem 1.5rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.2rem;
+            transition: opacity 0.2s;
+        }
+        .compare-btn:hover { opacity: 0.85; }
+
+        /* Placeholder state */
+        .compare-placeholder {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-muted);
+        }
+        .compare-placeholder svg {
+            opacity: 0.25;
+            margin-bottom: 1rem;
+        }
+        .compare-placeholder p { font-size: 0.95rem; }
+
+        /* Results table */
+        .compare-result {
+            padding: 0 1rem 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .compare-table-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+        }
+        .compare-table th,
+        .compare-table td {
+            padding: 0.85rem 1.1rem;
+            text-align: left;
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .compare-table th {
+            background: var(--bg-tertiary, #1e2535);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .compare-table tr:last-child td { border-bottom: none; }
+        .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* Column headers (country names) */
+        .col-country-header {
+            background: var(--bg-secondary) !important;
+            color: var(--text-primary) !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            text-transform: none !important;
+            letter-spacing: 0 !important;
+            padding: 1.1rem 1.1rem !important;
+        }
+        .col-country-header .country-flag-code {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.1rem 0.45rem;
+            border-radius: 4px;
+            margin-right: 0.4rem;
+            vertical-align: middle;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Row label column */
+        .compare-table td.row-label {
+            font-weight: 600;
+            color: var(--text-secondary, #94a3b8);
+            white-space: nowrap;
+            background: var(--bg-tertiary, #1e2535);
+            width: 180px;
+        }
+
+        /* Status badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .status-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Type pills */
+        .type-pill {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.1rem 0.1rem 0.1rem 0;
+        }
+        .type-pill.yes {
+            background: rgba(34,197,94,0.15);
+            color: #22c55e;
+        }
+        .type-pill.no {
+            background: rgba(156,163,175,0.12);
+            color: #6b7280;
+            text-decoration: line-through;
+        }
+
+        /* Diff highlight */
+        .diff-highlight {
+            background: rgba(234,179,8,0.08) !important;
+        }
+
+        /* No data notice */
+        .no-detail-notice {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Central bank link */
+        .cb-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.82rem;
+        }
+        .cb-link:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .compare-selectors { flex-direction: column; align-items: stretch; }
+            .compare-vs { padding-top: 0; text-align: center; }
+            .compare-table td.row-label { width: 120px; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><span class="logo-icon">&#9670;</span><span class="logo-text">Stablecoins Tracker</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Global Dashboard</a>
+                <a href="stablecoins.html" class="nav-link">Stablecoins</a>
+                <a href="transactions.html" class="nav-link">Transactions</a>
+                <a href="compare.html" class="nav-link active">Compare</a>
+                <a href="country-details.html" class="nav-link">Country Details</a>
+                <a href="news.html" class="nav-link">News</a>
+            </nav>
+            <div class="search-container">
+                <button class="search-icon-btn" id="searchToggleBtn" aria-label="Search" title="Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </button>
+                <div class="search-panel" id="searchPanel">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search country, stablecoin, blockchain?">
+                        <div class="search-dropdown" id="searchDropdown">
+                            <div class="search-category">Quick filters:</div>
+                            <button type="button" class="search-option" data-filter="country">By Country</button>
+                            <button type="button" class="search-option" data-filter="fiat">Fiat-pegged Stablecoins</button>
+                            <button type="button" class="search-option" data-filter="blockchain">Different Blockchains</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <div class="main-content">
+
+            <section class="overview-section">
+                <div class="compare-hero">
+                    <h1>Country Policy Comparison</h1>
+                    <p>Select two countries to compare their stablecoin regulatory frameworks side by side.</p>
+                </div>
+
+                <!-- Selectors -->
+                <div class="compare-selectors">
+                    <div class="compare-selector-wrap">
+                        <label for="countryA">Country A</label>
+                        <select id="countryA" class="compare-select">
+                            <option value="">&mdash; Select a country &mdash;</option>
+                        </select>
+                    </div>
+                    <div class="compare-vs">VS</div>
+                    <div class="compare-selector-wrap">
+                        <label for="countryB">Country B</label>
+                        <select id="countryB" class="compare-select">
+                            <option value="">&mdash; Select a country &mdash;</option>
+                        </select>
+                    </div>
+                    <button class="compare-btn" id="compareBtn">Compare</button>
+                </div>
+            </section>
+
+            <!-- Comparison output -->
+            <section class="ranking-section" id="compareOutput">
+                <div class="compare-placeholder" id="comparePlaceholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="9" height="18" rx="2"/><rect x="13" y="3" width="9" height="18" rx="2"/></svg>
+                    <p>Choose two countries above and click <strong>Compare</strong> to see a side-by-side policy breakdown.</p>
+                </div>
+                <div class="compare-result" id="compareResult" style="display:none;"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-col">
+                <h4>Stablecoins Tracker</h4>
+                <p><strong>Project Vision:</strong> To address the information asymmetry and compliance inefficiencies in the global stablecoin market, creating the industry's first open platform integrating "policy + data + tools."</p>
+                <p><strong>Core Positioning:</strong> A compliance decision-making tool, regulatory support system, and research data hub for global stablecoin stakeholders.</p>
+                <p><strong>One-Sentence Value:</strong> To make cross-border compliance, market decision-making, and policy research in the stablecoin sector more efficient, transparent, and accurate.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Whitepaper</h4>
+                <a href="whitepaper.html" class="footer-whitepaper-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Stablecoins Tracker ? Full Report (PDF)
+                </a>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">Stablecoins: The Nexus of Global Regulation and Financial Innovation</p>
+                <div class="footer-source-link" style="margin-top:1rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="https://github.com/realtsang/StableCoin" target="_blank" rel="noopener">Source ? GitHub</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Key Contributors</h4>
+                <p style="font-size:0.85rem;line-height:1.8;">
+                    Real Tsang &nbsp;?&nbsp; Jonas Gross &nbsp;?&nbsp; Gourav Roy<br>
+                    Arunabh Mishra &nbsp;?&nbsp; Bihao Song
+                </p>
+                <h4 style="margin-top:1.25rem;">Contacts</h4>
+                <p style="font-size:0.85rem;">
+                    <a href="mailto:hello@stablecointracker.org">? hello@stablecointracker.org</a><br>
+                    <a href="https://t.me/stablecointracker" target="_blank" rel="noopener">? Telegram chat</a>
+                </p>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">MIT License, free for reproduction and distribution</p>
+            </div>
+        </div>
+        <div class="footer-orgs">
+            <div class="footer-orgs-inner">
+                <h4>Contributing Organizations</h4>
+                <div class="footer-orgs-logos">
+                    <a href="https://www.bcg.com/" target="_blank" rel="noopener" class="footer-org-item">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#00933A"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="800" font-family="sans-serif">BCG</text></svg>
+                        Boston Consulting Group
+                    </a>
+                    <a href="https://www.bcg.com/platinion" target="_blank" rel="noopener" class="footer-org-item">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#004080"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="9" font-weight="800" font-family="sans-serif">BCG</text></svg>
+                        BCG Platinion
+                    </a>
+                    <a href="https://www.ey.com/" target="_blank" rel="noopener" class="footer-org-item">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#FFE600"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#2E2E38" font-size="13" font-weight="800" font-family="sans-serif">EY</text></svg>
+                        EY
+                    </a>
+                    <a href="https://dea.gov/" target="_blank" rel="noopener" class="footer-org-item">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#1e3a5f"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="11" font-weight="800" font-family="sans-serif">DEA</text></svg>
+                        DEA
+                    </a>
+                    <a href="https://www.firmshift.com/" target="_blank" rel="noopener" class="footer-org-item">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#6d28d9"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="8" font-weight="800" font-family="sans-serif">FS</text></svg>
+                        firmshift
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span>? 2025 Stablecoins Tracker. MIT License, free for reproduction and distribution.</span>
+                <span><a href="whitepaper.html">Whitepaper</a> &nbsp;?&nbsp; <a href="https://github.com/realtsang/StableCoin" target="_blank" rel="noopener">GitHub</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="compare.js"></script>
+    <script>
+    (function () {
+        var btn = document.getElementById('searchToggleBtn');
+        var panel = document.getElementById('searchPanel');
+        if (!btn || !panel) return;
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                var inp = panel.querySelector('input');
+                if (inp) setTimeout(function () { inp.focus(); }, 50);
+            }
+        });
+        document.addEventListener('click', function (e) {
+            if (!panel.contains(e.target) && e.target !== btn) {
+                panel.classList.remove('open');
+            }
+        });
+    }());
+    </script>
+</body>
+</html>

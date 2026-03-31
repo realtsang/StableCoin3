@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - StableCoin Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><span class="logo-icon">&#9670;</span><span class="logo-text">Stablecoins Tracker</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Global Dashboard</a>
+                <a href="stablecoins.html" class="nav-link">Stablecoins</a>
+                <a href="transactions.html" class="nav-link">Transactions</a>
+                <a href="compare.html" class="nav-link">Compare</a>
+                <a href="country-details.html" class="nav-link">Country Details</a>
+                <a href="news.html" class="nav-link active">News</a>
+            </nav>
+            <div class="search-container">
+                <button class="search-icon-btn" id="searchToggleBtn" aria-label="Search" title="Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </button>
+                <div class="search-panel" id="searchPanel">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search news…">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="news-main">
+        <h1>Latest Policy News</h1>
+        <p class="page-subtitle">Recent updates on stablecoin regulations worldwide</p>
+        <div class="news-list" id="newsList">
+            <article class="news-card">
+                <img class="news-cover" src="https://picsum.photos/seed/news-canada/960/420" alt="Canada stablecoin regulation update">
+                <span class="news-date">Feb 2025</span>
+                <h3>Canada Releases Draft Framework for Stablecoin Regulation</h3>
+                <p>Bank of Canada publishes draft Stablecoin Act establishing national framework for fiat-referenced stablecoins with requirements for reserves, redemption rights, and governance.</p>
+                <a href="https://www.mondaq.com/canada/financial-services/1715132/canada-releases-draft-framework-for-stablecoin-regulation" target="_blank" rel="noopener">Read more →</a>
+            </article>
+            <article class="news-card">
+                <img class="news-cover" src="https://picsum.photos/seed/news-uk/960/420" alt="UK cryptoasset regulatory update">
+                <span class="news-date">Dec 2025</span>
+                <h3>UK Regulatory Regime for Cryptoassets</h3>
+                <p>UK publishes final legislation for cryptoasset regulation including fiat-referenced stablecoins under FCA supervision. Firms require authorization for issuing stablecoins.</p>
+                <a href="https://www.gov.uk/government/publications/regulatory-regime-for-cryptoassets-regulated-activities-draft-si-and-policy-note" target="_blank" rel="noopener">Read more →</a>
+            </article>
+            <article class="news-card">
+                <img class="news-cover" src="https://picsum.photos/seed/news-hk/960/420" alt="Hong Kong stablecoins legislation update">
+                <span class="news-date">2024</span>
+                <h3>Hong Kong Stablecoins Bill</h3>
+                <p>Licensing framework for stablecoin activities established by Hong Kong Monetary Authority. Creates restrictions on regulated stablecoin activities.</p>
+                <a href="https://www.legco.gov.hk" target="_blank" rel="noopener">Legislative Council →</a>
+            </article>
+            <article class="news-card">
+                <img class="news-cover" src="https://picsum.photos/seed/news-fsb/960/420" alt="FSB stablecoin arrangements report">
+                <span class="news-date">Feb 2025</span>
+                <h3>FSB Updates on Global Stablecoin Arrangements</h3>
+                <p>Financial Stability Board publishes progress report on implementation of high-level recommendations for global stablecoin arrangements.</p>
+                <a href="https://www.fsb.org/" target="_blank" rel="noopener">FSB Section →</a>
+            </article>
+            <article class="news-card">
+                <img class="news-cover" src="https://picsum.photos/seed/news-eu/960/420" alt="EU MiCA stablecoin rules update">
+                <span class="news-date">2024</span>
+                <h3>EU MiCA Stablecoin Rules in Force</h3>
+                <p>European Union Markets in Crypto-Assets Regulation applies to asset-referenced and e-money tokens. Full compliance required for issuers.</p>
+                <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1114" target="_blank" rel="noopener">EU Legislation →</a>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-col">
+                <h4>Stablecoins Tracker</h4>
+                <p><strong>Project Vision:</strong> To address the information asymmetry and compliance inefficiencies in the global stablecoin market, creating the industry's first open platform integrating "policy + data + tools."</p>
+                <p><strong>Core Positioning:</strong> A compliance decision-making tool, regulatory support system, and research data hub for global stablecoin stakeholders.</p>
+                <p><strong>One-Sentence Value:</strong> To make cross-border compliance, market decision-making, and policy research in the stablecoin sector more efficient, transparent, and accurate.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Whitepaper</h4>
+                <a href="whitepaper.html" class="footer-whitepaper-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Stablecoins Tracker — Full Report (PDF)
+                </a>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">Stablecoins: The Nexus of Global Regulation and Financial Innovation</p>
+                <div class="footer-source-link" style="margin-top:1rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <a href="https://github.com/realtsang/StableCoin" target="_blank" rel="noopener">Source — GitHub</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Key Contributors</h4>
+                <p style="font-size:0.85rem;line-height:1.8;">Real Tsang &nbsp;·&nbsp; Jonas Gross &nbsp;·&nbsp; Gourav Roy<br>Arunabh Mishra &nbsp;·&nbsp; Bihao Song</p>
+                <h4 style="margin-top:1.25rem;">Contacts</h4>
+                <p style="font-size:0.85rem;"><a href="mailto:hello@stablecointracker.org">✉ hello@stablecointracker.org</a><br><a href="https://t.me/stablecointracker" target="_blank" rel="noopener">✈ Telegram chat</a></p>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;">MIT License, free for reproduction and distribution</p>
+            </div>
+        </div>
+        <div class="footer-orgs">
+            <div class="footer-orgs-inner">
+                <h4>Contributing Organizations</h4>
+                <div class="footer-orgs-logos">
+                    <a href="https://www.bcg.com/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#00933A"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="14" font-weight="800" font-family="sans-serif">BCG</text></svg>Boston Consulting Group</a>
+                    <a href="https://www.bcg.com/platinion" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#004080"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="9" font-weight="800" font-family="sans-serif">BCG</text></svg>BCG Platinion</a>
+                    <a href="https://www.ey.com/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#FFE600"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#2E2E38" font-size="13" font-weight="800" font-family="sans-serif">EY</text></svg>EY</a>
+                    <a href="https://dea.gov/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#1e3a5f"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="11" font-weight="800" font-family="sans-serif">DEA</text></svg>DEA</a>
+                    <a href="https://www.firmshift.com/" target="_blank" rel="noopener" class="footer-org-item"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="4" fill="#6d28d9"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="8" font-weight="800" font-family="sans-serif">FS</text></svg>firmshift</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span>© 2025 Stablecoins Tracker. MIT License, free for reproduction and distribution.</span>
+                <span><a href="whitepaper.html">Whitepaper</a> &nbsp;·&nbsp; <a href="https://github.com/realtsang/StableCoin" target="_blank" rel="noopener">GitHub</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script>
+    (function () {
+        var btn = document.getElementById('searchToggleBtn');
+        var panel = document.getElementById('searchPanel');
+        if (!btn || !panel) return;
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                var inp = panel.querySelector('input');
+                if (inp) setTimeout(function () { inp.focus(); }, 50);
+            }
+        });
+        document.addEventListener('click', function (e) {
+            if (!panel.contains(e.target) && e.target !== btn) {
+                panel.classList.remove('open');
+            }
+        });
+    }());
+    </script>
+</body>
+</html>
